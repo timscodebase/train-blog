@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="purple">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="text-scale" content="scale" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
+		<!--<link rel="icon" href="https://fav.farm/🔥" />-->
+		<link rel="alternate" type="application/atom+xml" href="/rss.xml" />
+		<script type="module">
+			const theme = localStorage.getItem('color-scheme')
+			const color = localStorage.getItem('data-theme')
+
+			color
+				? document.documentElement.setAttribute('data-theme', color)
+				: localStorage.setItem('data-theme', 'pink')
+
+			theme
+				? document.documentElement.setAttribute('color-scheme', theme)
+				: localStorage.setItem('color-scheme', 'dark')
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>
